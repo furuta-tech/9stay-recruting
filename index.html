@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECRUIT | 9STAY株式会社 採用サイト</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --forest-deep:#1B2E1F;--forest:#2D4A32;--moss:#4A6B4E;--sage:#7A9A7B;--sage-light:#A8C5A0;
+  --earth-dark:#3D2B1F;--terra-deep:#8B4A2B;--terra:#C06B3E;--terra-light:#D4916A;--warm-brown:#6B4E37;
+  --sand-dark:#B5A48B;--sand:#D4C5AA;--sand-light:#E8DFD0;--cream:#F5F0E8;--warm-white:#FAF7F2;--white:#FFF;
+  --font-jp:'Zen Kaku Gothic New','Yu Gothic',sans-serif;--font-en:'Cormorant Garamond',Georgia,serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-jp);color:var(--forest-deep);background:var(--warm-white);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ===== NAV ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:all .5s}
+.nav.scrolled{background:rgba(27,46,31,.95);backdrop-filter:blur(20px);padding:12px 0}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.nav-logo-main{font-family:var(--font-en);font-size:1.5rem;font-weight:400;color:var(--white);letter-spacing:.04em}
+.nav-logo-sub{font-family:var(--font-en);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-light)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:.72rem;letter-spacing:.1em;text-decoration:none;color:rgba(232,223,208,.55);transition:color .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-entry{background:var(--terra)!important;color:var(--white)!important;padding:10px 28px!important;font-size:.68rem!important;letter-spacing:.15em;transition:background .3s}
+.nav-entry:hover{background:var(--terra-deep)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{width:22px;height:1px;background:var(--white);transition:all .3s}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:var(--forest-deep)}
+.hero-video{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-video video{width:100%;height:100%;object-fit:cover}
+.hero-video-fallback{position:absolute;inset:0;background:linear-gradient(135deg,var(--forest-deep),var(--forest) 40%,var(--earth-dark));z-index:-1}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,46,31,.65) 0%,rgba(27,46,31,.35) 40%,rgba(27,46,31,.7) 100%)}
+.hero-inner{position:relative;z-index:2;max-width:800px;padding:0 24px}
+.hero-catch{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:500;line-height:1.9;color:var(--white);margin-bottom:48px;letter-spacing:.06em}
+.hero-catch em{font-style:normal;display:block;font-family:var(--font-en);font-size:clamp(3rem,8vw,5.5rem);font-weight:300;line-height:1.1;letter-spacing:.02em;color:var(--white);margin-bottom:24px}
+.hero-catch em span{color:var(--terra-light)}
+.hero-desc{font-size:.92rem;font-weight:300;line-height:2.2;color:rgba(255,255,255,.6);margin-bottom:48px;max-width:540px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--font-en);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.hero-scroll-line{width:1px;height:44px;background:linear-gradient(transparent,rgba(255,255,255,.35));animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+.hero-note{position:absolute;top:16px;right:16px;z-index:3;padding:6px 12px;background:rgba(192,107,62,.8);font-size:.6rem;color:var(--white);pointer-events:none}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-jp);font-size:.8rem;letter-spacing:.1em;text-decoration:none;padding:15px 34px;transition:all .4s;cursor:pointer;border:none}
+.btn-terra{background:var(--terra);color:var(--white)}.btn-terra:hover{background:var(--terra-deep);transform:translateY(-2px)}
+.btn-outline-light{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.35)}.btn-outline-light:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6)}
+.btn-forest{background:var(--forest-deep);color:var(--cream)}.btn-forest:hover{background:var(--forest);transform:translateY(-2px)}
+.btn-outline-dark{background:transparent;color:var(--forest-deep);border:1px solid var(--forest)}.btn-outline-dark:hover{background:var(--forest-deep);color:var(--cream)}
+.btn-arrow{width:18px;height:1px;background:currentColor;position:relative;transition:width .3s}
+.btn-arrow::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-right:1px solid currentColor;border-top:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .btn-arrow{width:26px}
+
+/* ===== SECTION COMMON ===== */
+.section{padding:120px 0}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-label{font-family:var(--font-en);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:var(--font-en);font-size:clamp(2rem,5vw,3.2rem);font-weight:300;letter-spacing:.05em;margin-bottom:16px}
+.cms-note{padding:14px 18px;background:rgba(192,107,62,.06);border-left:3px solid var(--terra);font-size:.72rem;color:var(--terra-deep);margin-top:16px;line-height:1.8}
+
+/* ===== PHILOSOPHY ===== */
+.philosophy{background:var(--white)}
+.philosophy-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.philosophy-image{aspect-ratio:4/5;background:linear-gradient(160deg,var(--moss),var(--forest));display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:.7rem;color:var(--sage-light);letter-spacing:.15em}
+.philosophy-text h2{font-family:var(--font-en);font-size:clamp(1.4rem,3vw,2rem);font-weight:300;line-height:1.7;color:var(--forest-deep);margin-bottom:28px}
+.philosophy-text p{font-size:.9rem;font-weight:300;line-height:2.3;color:var(--moss);margin-bottom:24px}
+
+/* ===== PEOPLE ===== */
+.people{background:var(--cream);overflow:hidden}
+.people-header{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:56px}
+.people-header-text h3{font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:500;line-height:1.8;margin-top:24px;color:var(--forest-deep)}
+.people-header-text p{font-size:.88rem;font-weight:300;line-height:2.2;color:var(--moss);margin-top:20px}
+.people-carousel{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:20px;scrollbar-width:none}
+.people-carousel::-webkit-scrollbar{display:none}
+.interview-card{min-width:340px;max-width:340px;scroll-snap-align:start;background:var(--white);transition:all .4s;cursor:pointer;flex-shrink:0;text-decoration:none;color:inherit;display:block}
+.interview-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(27,46,31,.1)}
+.interview-thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--sage),var(--forest));display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:.65rem;color:var(--sage-light);letter-spacing:.12em;overflow:hidden;position:relative}
+.interview-body{padding:24px 24px 28px}
+.interview-title{font-size:.95rem;font-weight:500;line-height:1.7;color:var(--forest-deep);margin-bottom:12px;min-height:3.4em}
+.interview-role{font-size:.72rem;color:var(--moss);letter-spacing:.04em}
+.people-thumbs{display:flex;gap:8px;margin-top:40px;justify-content:center;flex-wrap:wrap}
+.people-thumb{width:80px;height:100px;background:linear-gradient(160deg,var(--sage),var(--forest));opacity:.7;transition:all .3s;cursor:pointer}
+.people-thumb:hover{opacity:1;transform:scale(1.05)}
+
+/* ===== DEPARTMENTS ===== */
+.departments{background:var(--warm-white);position:relative}
+.departments-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.departments-text h3{font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:500;line-height:1.8;color:var(--forest-deep);margin-bottom:24px}
+.departments-text p{font-size:.88rem;font-weight:300;line-height:2.3;color:var(--moss);margin-bottom:36px}
+.dept-images{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dept-img{aspect-ratio:1;background:linear-gradient(135deg,var(--sand),var(--moss));display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:.6rem;color:var(--cream);letter-spacing:.1em}
+.dept-img:nth-child(1){background:linear-gradient(135deg,var(--forest),var(--moss))}
+.dept-img:nth-child(2){background:linear-gradient(135deg,var(--terra),var(--terra-light))}
+.dept-img:nth-child(3){background:linear-gradient(135deg,var(--sand),var(--sand-dark))}
+.dept-img:nth-child(4){background:linear-gradient(135deg,var(--moss),var(--sage))}
+.positions-list{margin-top:48px}
+.position-item{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid rgba(74,107,78,.12);text-decoration:none;color:inherit;transition:all .3s}
+.position-item:first-child{border-top:1px solid rgba(74,107,78,.12)}
+.position-item:hover{padding-left:12px}
+.position-info{display:flex;align-items:center;gap:20px}
+.position-cat{font-family:var(--font-en);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);min-width:120px}
+.position-name{font-size:.92rem;font-weight:500;color:var(--forest-deep)}
+.position-tags{display:flex;gap:6px;margin-top:4px}
+.position-tag{font-size:.65rem;padding:2px 10px;border:1px solid var(--sage);color:var(--moss)}
+.position-arrow{font-family:var(--font-en);color:var(--sand-dark);transition:all .3s}
+.position-item:hover .position-arrow{color:var(--terra);transform:translateX(4px)}
+
+/* ===== ABOUT US ===== */
+.about{background:var(--forest-deep);color:var(--cream)}
+.about-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
+.about-image{aspect-ratio:16/10;background:linear-gradient(135deg,var(--forest),var(--terra-deep));display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:.7rem;color:var(--sage-light);letter-spacing:.15em}
+.about-text h3{font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:500;line-height:1.8;color:var(--cream);margin-bottom:24px}
+.about-text p{font-size:.88rem;font-weight:300;line-height:2.3;color:rgba(232,223,208,.6);margin-bottom:24px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;padding-top:40px;border-top:1px solid rgba(122,154,123,.2)}
+.about-stat-val{font-family:var(--font-en);font-size:2.2rem;font-weight:300;color:var(--terra-light)}
+.about-stat-label{font-size:.7rem;color:rgba(232,223,208,.5);margin-top:4px}
+
+/* ===== TOP MESSAGE ===== */
+.top-message{background:var(--sand-light);position:relative;overflow:hidden}
+.top-message-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:center}
+.top-message-photo{aspect-ratio:3/4;background:linear-gradient(180deg,var(--sand),var(--warm-brown));display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:.7rem;color:var(--cream);letter-spacing:.15em}
+.top-message-text h3{font-size:clamp(1.2rem,2.5vw,1.7rem);font-weight:500;line-height:1.8;color:var(--earth-dark);margin-bottom:24px}
+.top-message-text p{font-size:.88rem;font-weight:300;line-height:2.3;color:var(--warm-brown);margin-bottom:20px}
+
+/* ===== JOIN ===== */
+.join{background:linear-gradient(135deg,var(--terra-deep) 0%,var(--terra) 50%,var(--warm-brown) 100%);padding:100px 0;text-align:center;position:relative;overflow:hidden}
+.join::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.06),transparent 60%)}
+.join-inner{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 24px}
+.join .section-label{color:rgba(255,255,255,.5)}
+.join .section-title{color:var(--white);margin-bottom:24px}
+.join p{font-size:.92rem;font-weight:300;line-height:2.2;color:rgba(255,255,255,.7);margin-bottom:40px}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--forest-deep);padding:60px 0 32px;color:rgba(232,223,208,.5)}
+.footer-inner{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:32px;margin-bottom:48px}
+.footer-brand{font-family:var(--font-en);font-size:1.3rem;font-weight:300;color:var(--cream);margin-bottom:8px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:.75rem;text-decoration:none;color:rgba(232,223,208,.45);transition:color .3s}
+.footer-links a:hover{color:var(--sage-light)}
+.footer-bottom{padding-top:24px;border-top:1px solid rgba(122,154,123,.1);font-size:.65rem;text-align:center}
+
+/* ===== ANIMATIONS ===== */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.22,1,.36,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .philosophy-inner,.departments-inner,.about-inner,.top-message-inner,.people-header{grid-template-columns:1fr;gap:40px}
+  .about-stats{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  .section{padding:80px 0}
+  .nav-links{display:none}.hamburger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--forest-deep);justify-content:center;align-items:center;gap:20px;z-index:999}
+  .nav-links.open a{font-size:1rem;color:var(--cream)}
+  .interview-card{min-width:280px;max-width:280px}
+  .dept-images{grid-template-columns:1fr 1fr}
+  .about-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-main">9STAY</span>
+      <span class="nav-logo-sub">Careers</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#philosophy">PHILOSOPHY</a>
+      <a href="#people">PEOPLE</a>
+      <a href="#departments">DEPARTMENTS & CAREERS</a>
+      <a href="#about">ABOUT US</a>
+      <a href="#apply" class="nav-entry">ENTRY</a>
+    </div>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-video">
+    <div class="hero-video-fallback"></div>
+    <video autoplay muted loop playsinline preload="auto" src="hero-bg.mp4"></video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-note">※ 背景動画を差し替えてください</div>
+  <div class="hero-inner">
+    <h1 class="hero-catch">
+      <em>Create <span>the Staying</span><br>Value.</em>
+      宿泊の価値を、<br>まだ誰も見たことのない形で。
+    </h1>
+    <p class="hero-desc">
+      土地の可能性を見出し、空間を設計し、体験を届ける。<br>
+      宿泊不動産の「全工程」を、仲間とともに。<br>
+      未来を描こう、自分たちの手で。
+    </p>
+    <div class="hero-btns">
+      <a href="#departments" class="btn btn-outline-light">募集要項を見る<span class="btn-arrow"></span></a>
+      <a href="#apply" class="btn btn-terra">ENTRY<span class="btn-arrow"></span></a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="hero-scroll-line"></div></div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section philosophy" id="philosophy">
+  <div class="container">
+    <div class="philosophy-inner">
+      <div class="philosophy-image fade-up">PHILOSOPHY IMAGE</div>
+      <div class="fade-up delay-2">
+        <div class="section-label" style="color:var(--terra)">Philosophy</div>
+        <div class="section-title" style="color:var(--forest-deep)">Vision / Mission / Value</div>
+        <div class="philosophy-text">
+          <h2>宿泊不動産の可能性を<br>最大化し、<br>土地と人の価値を<br>繋ぎ直す。</h2>
+          <p>私たちがつくるのは、単なるホテルではありません。土地の個性を引き出し、建築と運営の力で「その場所にしかない体験」を生み出すこと。アパートメントホテルからリゾート再生まで、宿泊不動産のすべてのフェーズで価値を創造します。</p>
+          <p>VISION・MISSION・VALUEのすべてに、私たちの哲学があります。</p>
+          <a href="#" class="btn btn-outline-dark">VISION・MISSION・VALUE<span class="btn-arrow"></span></a>
+        </div>
+        <div class="cms-note">※ MVVは今後作成予定。テキストをCMSで差し替えてください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE -->
+<section class="section people" id="people">
+  <div class="container">
+    <div class="people-header">
+      <div class="fade-up">
+        <div class="section-label" style="color:var(--terra)">People</div>
+        <div class="section-title" style="color:var(--forest-deep)">Members</div>
+      </div>
+      <div class="people-header-text fade-up delay-1">
+        <h3>一人ひとりの想いが<br>つながる場所に、<br>新しい価値が生まれる。</h3>
+        <p>宿泊の価値を変えるのは、マニュアルではなく、一人の情熱から。9STAYで働くメンバーの言葉から、私たちのカルチャーを感じてください。</p>
+      </div>
+    </div>
+
+    <!-- Interview Cards Carousel -->
+    <div class="people-carousel">
+
+      <a href="#" class="interview-card fade-up">
+        <div class="interview-thumb">PHOTO</div>
+        <div class="interview-body">
+          <div class="interview-title">土地の可能性を見出し、ゼロからホテルをつくる挑戦</div>
+          <div class="interview-role">代表取締役</div>
+        </div>
+      </a>
+
+      <a href="#" class="interview-card fade-up delay-1">
+        <div class="interview-thumb">PHOTO</div>
+        <div class="interview-body">
+          <div class="interview-title">バブル期のホテルを、愛される地域リゾートへ再生した話</div>
+          <div class="interview-role">施設運営マネージャー</div>
+        </div>
+      </a>
+
+      <a href="#" class="interview-card fade-up delay-2">
+        <div class="interview-thumb">PHOTO</div>
+        <div class="interview-body">
+          <div class="interview-title">未経験からホテルの「顔」に。フロントで学んだおもてなし</div>
+          <div class="interview-role">フロントスタッフ</div>
+        </div>
+      </a>
+
+      <a href="#" class="interview-card fade-up delay-3">
+        <div class="interview-thumb">PHOTO</div>
+        <div class="interview-body">
+          <div class="interview-title">設計図の先にある「泊まる体験」をデザインする</div>
+          <div class="interview-role">リノベーション・設計</div>
+        </div>
+      </a>
+
+      <a href="#" class="interview-card fade-up">
+        <div class="interview-thumb">PHOTO</div>
+        <div class="interview-body">
+          <div class="interview-title">データで宿泊運営を変える。DXチームの挑戦</div>
+          <div class="interview-role">DX推進</div>
+        </div>
+      </a>
+
+      <a href="#" class="interview-card fade-up delay-1">
+        <div class="interview-thumb">PHOTO</div>
+        <div class="interview-body">
+          <div class="interview-title">地方のホテルに、もう一度光を。再生事業のやりがい</div>
+          <div class="interview-role">不動産開発・企画</div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Vertical Thumbnails -->
+    <div class="people-thumbs">
+      <div class="people-thumb"></div>
+      <div class="people-thumb"></div>
+      <div class="people-thumb"></div>
+      <div class="people-thumb"></div>
+      <div class="people-thumb"></div>
+      <div class="people-thumb"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px" class="fade-up">
+      <a href="#" class="btn btn-outline-dark">社員インタビュー<span class="btn-arrow"></span></a>
+    </div>
+
+    <div class="cms-note">※ メンバーインタビューはCMSで追加・編集可能。写真・タイトル・役職・記事本文を個別に管理できます。全メンバー分の「自分習慣」紹介も各インタビュー詳細ページに掲載予定。</div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS & CAREERS -->
+<section class="section departments" id="departments">
+  <div class="container">
+    <div class="departments-inner">
+      <div>
+        <div class="section-label fade-up" style="color:var(--terra)">Departments & Careers</div>
+        <div class="section-title fade-up" style="color:var(--forest-deep)">事業と仕事</div>
+        <div class="departments-text fade-up delay-1">
+          <h3>土地を見出すことから、<br>ゲストの笑顔をつくることまで。<br>すべてが、ここにある。</h3>
+          <p>宿泊不動産の全工程をワンストップで手がける9STAYだからこそ、一人ひとりの仕事が事業全体に直結します。開発・設計・運営・DX・管理——それぞれのプロフェッショナルが連携し、新しい「泊まる価値」を生み出しています。</p>
+          <a href="#" class="btn btn-forest">部門の仕事内容・キャリア<span class="btn-arrow"></span></a>
+        </div>
+      </div>
+      <div class="dept-images fade-up delay-2">
+        <div class="dept-img">開発・企画</div>
+        <div class="dept-img">リノベーション</div>
+        <div class="dept-img">施設運営</div>
+        <div class="dept-img">コーポレート</div>
+      </div>
+    </div>
+
+    <!-- Positions List -->
+    <div class="positions-list fade-up">
+      <a href="#apply" class="position-item">
+        <div class="position-info">
+          <span class="position-cat">Management</span>
+          <div><div class="position-name">ホテル支配人候補</div><div class="position-tags"><span class="position-tag">中途</span><span class="position-tag">正社員</span></div></div>
+        </div>
+        <span class="position-arrow">→</span>
+      </a>
+      <a href="#apply" class="position-item">
+        <div class="position-info">
+          <span class="position-cat">Operations</span>
+          <div><div class="position-name">施設運営マネージャー</div><div class="position-tags"><span class="position-tag">中途</span><span class="position-tag">正社員</span></div></div>
+        </div>
+        <span class="position-arrow">→</span>
+      </a>
+      <a href="#apply" class="position-item">
+        <div class="position-info">
+          <span class="position-cat">Front</span>
+          <div><div class="position-name">フロントスタッフ</div><div class="position-tags"><span class="position-tag">新卒</span><span class="position-tag">中途</span></div></div>
+        </div>
+        <span class="position-arrow">→</span>
+      </a>
+      <a href="#apply" class="position-item">
+        <div class="position-info">
+          <span class="position-cat">Development</span>
+          <div><div class="position-name">不動産開発・企画</div><div class="position-tags"><span class="position-tag">中途</span><span class="position-tag">正社員</span></div></div>
+        </div>
+        <span class="position-arrow">→</span>
+      </a>
+      <a href="#apply" class="position-item">
+        <div class="position-info">
+          <span class="position-cat">Renovation</span>
+          <div><div class="position-name">リノベーション・設計</div><div class="position-tags"><span class="position-tag">中途</span><span class="position-tag">正社員</span></div></div>
+        </div>
+        <span class="position-arrow">→</span>
+      </a>
+      <a href="#apply" class="position-item">
+        <div class="position-info">
+          <span class="position-cat">Corporate</span>
+          <div><div class="position-name">管理部門（経理・総務）</div><div class="position-tags"><span class="position-tag">中途</span><span class="position-tag">正社員</span></div></div>
+        </div>
+        <span class="position-arrow">→</span>
+      </a>
+    </div>
+    <div class="cms-note">※ 募集職種はCMSで追加・編集・非公開切替が可能です。</div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-image fade-up">施設写真 / 地図</div>
+      <div class="fade-up delay-2">
+        <div class="section-label" style="color:var(--sage-light)">About Us</div>
+        <div class="section-title" style="color:var(--cream)">9STAYについて</div>
+        <div class="about-text">
+          <h3>宿泊不動産の全工程を、<br>ワンストップで。</h3>
+          <p>アパートメントホテルを中心に、土地の仕入れ・企画・建築から、高収益体質の運営、そして売却まで。すべてのフェーズでオーナー様の資産価値を最大化します。</p>
+          <p>東京都心部から福井まで、42室を運営。平均稼働率85%、想定利回り12.5%の実績を持つ宿泊不動産のプロフェッショナル集団です。</p>
+          <a href="https://9stay.net/company" target="_blank" class="btn" style="background:rgba(255,255,255,.1);color:var(--cream);border:1px solid rgba(255,255,255,.25)">事業内容 / 会社概要<span class="btn-arrow"></span></a>
+        </div>
+        <div class="about-stats">
+          <div><div class="about-stat-val">42</div><div class="about-stat-label">運営部屋数</div></div>
+          <div><div class="about-stat-val">85%</div><div class="about-stat-label">平均稼働率</div></div>
+          <div><div class="about-stat-val">12.5%</div><div class="about-stat-label">想定利回り</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP MESSAGE -->
+<section class="section top-message" id="message">
+  <div class="container">
+    <div class="top-message-inner">
+      <div class="top-message-photo fade-up">代表写真</div>
+      <div class="fade-up delay-2">
+        <div class="section-label" style="color:var(--terra)">Top Message</div>
+        <div class="section-title" style="color:var(--earth-dark)">代表メッセージ</div>
+        <div class="top-message-text">
+          <h3>ここに代表メッセージの<br>見出しが入ります。</h3>
+          <p>ここに代表メッセージが入ります。9STAYが目指すビジョン、宿泊不動産を通じて届けたい価値、そして一緒に働く仲間に伝えたい想いを記載してください。</p>
+          <p>なぜこの事業をやるのか、どんな未来を描いているのか、どんな人と一緒に働きたいのかを軸にすると、候補者に響きやすくなります。</p>
+          <a href="#" class="btn btn-outline-dark" style="margin-top:12px">VIEW MORE<span class="btn-arrow"></span></a>
+        </div>
+        <div class="cms-note">※ 代表メッセージは今後作成予定。CMSで差し替えてください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN OUR TEAM (CTA) -->
+<section class="join" id="apply">
+  <div class="join-inner">
+    <div class="section-label">Join Our Team</div>
+    <div class="section-title">宿泊の未来をつくる<br>仲間を探しています。</div>
+    <p>あなたの経験と情熱が、まだ見ぬ誰かの「泊まる喜び」につながる。<br>ここから、あなたの物語が始まります。</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="#departments" class="btn" style="background:var(--white);color:var(--terra-deep)">募集要項を見る<span class="btn-arrow"></span></a>
+      <a href="https://9stay.net/contact" target="_blank" class="btn btn-outline-light">ENTRY<span class="btn-arrow"></span></a>
+    </div>
+    <div class="cms-note" style="margin-top:40px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.6)">※ ENTRYボタンのリンク先は自社応募フォームまたは外部サービスに設定可能です。</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">9STAY <span style="font-size:.7em;color:var(--sage)">Careers</span></div>
+        <div style="font-size:.72rem">9STAY株式会社</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://9stay.net/" target="_blank">コーポレートサイト</a>
+        <a href="https://9stay.net/company" target="_blank">会社概要</a>
+        <a href="#">プライバシーポリシー</a>
+        <a href="https://9stay.net/contact" target="_blank">お問い合わせ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 9STAY Inc. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>50));
+const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('navLinks').classList.remove('open')}}));
+</script>
+</body>
+</html>
